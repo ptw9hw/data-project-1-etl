@@ -1,0 +1,26 @@
+Name:      ghcr.io/ptw9hw/penguins-etl:1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:6c8096c416c47f342368524741d0738137e8200410cff5e9d37b49d685dd1d97
+           
+Manifests: 
+  Name:        ghcr.io/ptw9hw/penguins-etl:1.0.0@sha256:b23a7750f2645f13ae937c2e0f87dca84513f529ed33867115841c4e4ba1d406
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+               
+  Name:        ghcr.io/ptw9hw/penguins-etl:1.0.0@sha256:1a8747126157028e5bd1650808d6d2aa1c6c828e1d0cafadd0f0804a1b3517a3
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        ghcr.io/ptw9hw/penguins-etl:1.0.0@sha256:a256be31a0c692af6f8deede1d0aaf3ab345df4561ac39f6ed39987b623e5138
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:b23a7750f2645f13ae937c2e0f87dca84513f529ed33867115841c4e4ba1d406
+    vnd.docker.reference.type:   attestation-manifest
+               
+  Name:        ghcr.io/ptw9hw/penguins-etl:1.0.0@sha256:e7fb7ddb0c3b196e4df23af9b0f19efa4ce00dfe54b98f075ce4bba79cc7f566
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:1a8747126157028e5bd1650808d6d2aa1c6c828e1d0cafadd0f0804a1b3517a3
+    vnd.docker.reference.type:   attestation-manifest

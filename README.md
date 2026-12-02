@@ -184,6 +184,37 @@ a clear error.
 Evidence of a run on Atlas: `results/database_check.txt` (the documents
 read back from Atlas after two runs) and `results/run_metrics_with_database.json`.
 
+### Run the published image without a build (GitHub Container Registry)
+
+The image is published on GHCR with the version tag `1.0.0`, for
+`linux/amd64` and `linux/arm64`:
+https://github.com/ptw9hw/data-project-1-etl/pkgs/container/penguins-etl
+
+You do not need to clone the repository or build the image. Make a folder
+with the sample input, then run the image from the registry:
+
+```bash
+mkdir -p data output
+curl -L -o data/penguins.csv https://raw.githubusercontent.com/ptw9hw/data-project-1-etl/main/data/penguins.csv
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/data:/app/data:ro" -v "$(pwd)/output:/app/output" ghcr.io/ptw9hw/penguins-etl:1.0.0
+```
+
+The image also contains the sample data, so this shorter command works too
+(it writes only to `output/`):
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/output:/app/output" ghcr.io/ptw9hw/penguins-etl:1.0.0
+```
+
+Run the tests from the published image:
+
+```bash
+docker run --rm --entrypoint pytest ghcr.io/ptw9hw/penguins-etl:1.0.0
+```
+
+Evidence: `results/ghcr_image.txt` shows the image name, its digest, and both
+platforms on the registry.
+
 ## Project structure
 
 ```text
