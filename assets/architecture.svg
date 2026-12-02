@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="580" viewBox="0 0 1320 580" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1320" height="580" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <text x="660" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">Palmer Penguins ETL pipeline</text>
+
+  <!-- Host input -->
+  <rect x="20" y="130" width="170" height="130" rx="8" fill="#eef6ee" stroke="#4a7c4a" stroke-width="2"/>
+  <text x="105" y="160" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Sample input</text>
+  <text x="105" y="185" text-anchor="middle" font-size="13" fill="#222">data/penguins.csv</text>
+  <text x="105" y="205" text-anchor="middle" font-size="12" fill="#555">CSV, 344 rows</text>
+  <text x="105" y="223" text-anchor="middle" font-size="12" fill="#555">8 columns, "NA" = missing</text>
+  <text x="105" y="290" text-anchor="middle" font-size="12" font-style="italic" fill="#555">Host directory</text>
+  <text x="105" y="306" text-anchor="middle" font-size="12" font-style="italic" fill="#555">mounted read-only</text>
+  <text x="105" y="322" text-anchor="middle" font-size="12" font-style="italic" fill="#555">at /app/data</text>
+
+  <!-- Container boundary -->
+  <rect x="235" y="55" width="830" height="350" rx="12" fill="#f3f6fa" stroke="#3b6ea5" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="650" y="80" text-anchor="middle" font-size="15" font-weight="bold" fill="#3b6ea5">Docker container: penguins-etl (python:3.13-slim, pandas, pymongo)</text>
+  <text x="650" y="390" text-anchor="middle" font-size="12" fill="#3b6ea5">python -m penguins_etl.pipeline</text>
+
+  <!-- Extract -->
+  <rect x="270" y="110" width="180" height="170" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="360" y="138" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Extract</text>
+  <text x="360" y="158" text-anchor="middle" font-size="11" fill="#777">extract.py</text>
+  <text x="282" y="185" font-size="12" fill="#222">• Read CSV as text</text>
+  <text x="282" y="205" font-size="12" fill="#222">• "NA" / blank → missing</text>
+  <text x="282" y="225" font-size="12" fill="#222">• Check 8 required</text>
+  <text x="292" y="241" font-size="12" fill="#222">columns exist</text>
+
+  <!-- Transform -->
+  <rect x="550" y="100" width="210" height="270" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="655" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Transform</text>
+  <text x="655" y="148" text-anchor="middle" font-size="11" fill="#777">transform.py</text>
+  <text x="562" y="175" font-size="12" fill="#222">1. Convert types</text>
+  <text x="562" y="193" font-size="12" fill="#222">    (text → float / int)</text>
+  <text x="562" y="215" font-size="12" fill="#222">2. Remove duplicate rows</text>
+  <text x="562" y="237" font-size="12" fill="#222">3. Reject invalid rows</text>
+  <text x="562" y="255" font-size="12" fill="#222">    (bad species / island /</text>
+  <text x="562" y="273" font-size="12" fill="#222">    body mass)</text>
+  <text x="562" y="295" font-size="12" fill="#222">4. Missing sex → "unknown"</text>
+  <text x="562" y="317" font-size="12" fill="#222">5. body_mass_kg = g / 1000</text>
+  <text x="562" y="339" font-size="12" fill="#222">6. Avg mass by species</text>
+  <text x="562" y="357" font-size="12" fill="#222">    and island</text>
+
+  <!-- Load -->
+  <rect x="870" y="110" width="170" height="170" rx="8" fill="#ffffff" stroke="#333" stroke-width="1.5"/>
+  <text x="955" y="138" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">Load</text>
+  <text x="955" y="158" text-anchor="middle" font-size="11" fill="#777">load.py</text>
+  <text x="882" y="185" font-size="12" fill="#222">• Write 3 CSV files</text>
+  <text x="882" y="205" font-size="12" fill="#222">• Write run metrics</text>
+  <text x="892" y="221" font-size="12" fill="#222">as JSON</text>
+  <text x="882" y="241" font-size="12" fill="#222">• Optional: insert</text>
+  <text x="892" y="257" font-size="12" fill="#222">into MongoDB</text>
+
+  <!-- Host output -->
+  <rect x="1120" y="110" width="185" height="170" rx="8" fill="#fdf3e6" stroke="#b26b00" stroke-width="2"/>
+  <text x="1212" y="138" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">Saved output</text>
+  <text x="1212" y="158" text-anchor="middle" font-size="13" fill="#222">output/</text>
+  <text x="1130" y="185" font-size="11" fill="#222">mass_by_species_island.csv</text>
+  <text x="1130" y="205" font-size="11" fill="#222">penguins_clean.csv</text>
+  <text x="1130" y="225" font-size="11" fill="#222">rejected_rows.csv</text>
+  <text x="1130" y="245" font-size="11" fill="#222">run_metrics.json</text>
+  <text x="1212" y="310" text-anchor="middle" font-size="12" font-style="italic" fill="#555">Host directory mounted</text>
+  <text x="1212" y="326" text-anchor="middle" font-size="12" font-style="italic" fill="#555">at /app/output: files stay</text>
+  <text x="1212" y="342" text-anchor="middle" font-size="12" font-style="italic" fill="#555">after the container exits</text>
+
+  <!-- Arrows -->
+  <line x1="190" y1="195" x2="268" y2="195" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="229" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">CSV</text>
+  <line x1="450" y1="195" x2="548" y2="195" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="499" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">raw rows</text>
+  <text x="499" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">(DataFrame)</text>
+  <line x1="760" y1="195" x2="868" y2="195" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="814" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">clean rows,</text>
+  <text x="814" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">summary,</text>
+  <text x="814" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">rejected rows</text>
+  <line x1="1040" y1="195" x2="1118" y2="195" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1093" y="172" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">CSV +</text>
+  <text x="1093" y="186" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">JSON</text>
+
+  <!-- External service: MongoDB Atlas (optional) -->
+  <rect x="845" y="455" width="220" height="105" rx="8" fill="#eaf5ef" stroke="#13aa52" stroke-width="2"/>
+  <text x="955" y="480" text-anchor="middle" font-size="15" font-weight="bold" fill="#222">MongoDB Atlas (cloud)</text>
+  <text x="955" y="499" text-anchor="middle" font-size="12" fill="#222">database penguins_etl</text>
+  <text x="955" y="517" text-anchor="middle" font-size="11" fill="#222">mass_by_species_island (5 docs)</text>
+  <text x="955" y="533" text-anchor="middle" font-size="11" fill="#222">penguins_clean (342 docs)</text>
+  <text x="955" y="550" text-anchor="middle" font-size="11" font-style="italic" fill="#555">external service, data persists</text>
+  <line x1="955" y1="280" x2="955" y2="453" stroke="#13aa52" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="963" y="425" font-size="11" font-weight="bold" fill="#333">documents (pymongo)</text>
+  <text x="963" y="439" font-size="11" fill="#333">only if MONGODB_ATLAS_* set</text>
+
+  <!-- Credentials -->
+  <rect x="20" y="455" width="300" height="80" rx="8" fill="#ffffff" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="170" y="480" text-anchor="middle" font-size="13" font-weight="bold" fill="#222">Optional configuration (host)</text>
+  <text x="170" y="500" text-anchor="middle" font-size="12" fill="#222">MONGODB_ATLAS_URL / _USER / _PWD</text>
+  <text x="170" y="518" text-anchor="middle" font-size="11" fill="#555">passed with docker run -e (see .env.example)</text>
+  <line x1="320" y1="495" x2="480" y2="405" stroke="#888" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="410" y="470" font-size="11" fill="#333">env vars</text>
+</svg>

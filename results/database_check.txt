@@ -1,0 +1,9 @@
+Database: penguins_etl
+  mass_by_species_island: 5 documents
+  penguins_clean: 342 documents
+mass_by_species_island:
+  {'species': 'Adelie', 'island': 'Biscoe', 'penguin_count': 44, 'avg_body_mass_kg': 3.71}
+  {'species': 'Adelie', 'island': 'Dream', 'penguin_count': 56, 'avg_body_mass_kg': 3.69}
+  {'species': 'Adelie', 'island': 'Torgersen', 'penguin_count': 51, 'avg_body_mass_kg': 3.71}
+  {'species': 'Chinstrap', 'island': 'Dream', 'penguin_count': 68, 'avg_body_mass_kg': 3.73}
+  {'species': 'Gentoo', 'island': 'Biscoe', 'penguin_count': 123, 'avg_body_mass_kg': 5.08}

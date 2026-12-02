@@ -1,0 +1,14 @@
+{
+  "input_file": "data/penguins.csv",
+  "records_read": 344,
+  "duplicates_removed": 0,
+  "records_rejected": 2,
+  "records_written": 342,
+  "summary_rows": 5,
+  "database": "MongoDB Atlas, database 'penguins_etl'",
+  "database_documents_written": {
+    "mass_by_species_island": 5,
+    "penguins_clean": 342
+  },
+  "elapsed_seconds": 3.6876
+}
